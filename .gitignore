@@ -2,3 +2,4 @@
 **/__pycache__/
 *.py[cod]
 results/random_forest_baseline.joblib
+*.csv

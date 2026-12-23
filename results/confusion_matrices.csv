@@ -1,3 +1,0 @@
-model,true_negative,false_positive,false_negative,true_positive
-Random Forest,3852,1120,1150,3878
-XGBoost,3846,1126,1179,3849
