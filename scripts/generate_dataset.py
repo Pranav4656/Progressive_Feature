@@ -6,7 +6,7 @@ RANDOM_STATE = 42
 
 N_PER_CONDITION = 50000
 
-OUTPUT_FILE = "synthetic_fragility_dataset.csv"
+OUTPUT_FILE = "experiment_data.csv"
 
 FEATURES = [f"x{i:02d}" for i in range(1, 13)]
 
@@ -327,7 +327,7 @@ def generate_condition_c4(n):
 
 def build_dataset():
     print("=" * 70)
-    print("GENERATING CONTROLLED SYNTHETIC FRAGILITY DATASET")
+    print("PREPARING CONTROLLED EXPERIMENT DATA")
     print("=" * 70)
 
     all_frames = []

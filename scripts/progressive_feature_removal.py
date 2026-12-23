@@ -15,7 +15,7 @@ RANDOM_STATE = 42
 
 FEATURES = [f"x{i:02d}" for i in range(1, 13)]
 
-DATA_FILE = "synthetic_fragility_dataset.csv"
+DATA_FILE = "experiment_data.csv"
 RESULTS_DIR = "results"
 
 BATCH_SIZE = 2000

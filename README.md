@@ -1,22 +1,19 @@
 # Progressive Feature Removal
 
-A synthetic-data stress test for classifier stability: train baseline models, progressively remove input features, and measure how predictions and confidence change.
+**How stable are a model's predictions when its input features are progressively removed?**
 
-The project compares Random Forest and XGBoost classifiers across four generated data conditions (`C1`-`C4`). Feature-removal experiments replace each removed feature with its training-set median, then record prediction and confidence trajectories.
+This project compares Random Forest and XGBoost models, tracks prediction and confidence changes through feature-removal stages, and summarizes the resulting fragility patterns across four conditions (`C1`-`C4`).
 
-> **Scope:** This is a controlled synthetic experiment, not a benchmark of real-world data or a claim about model behavior in production.
+## Explore
 
-## Contents
+- [Get started](#get-started)
+- [How the experiment works](#how-the-experiment-works)
+- [Project map](#project-map)
+- [Results and figures](#results-and-figures)
 
-- [Quick start](#quick-start)
-- [Experiment design](#experiment-design)
-- [Repository layout](#repository-layout)
-- [Generated files](#generated-files)
-- [Figures](#figures)
+## Get started
 
-## Quick start
-
-Run these commands from the repository root. The full workflow generates a local dataset, verifies it, trains the baselines, runs feature removal, and summarizes the results.
+Run the workflow from the repository root. It prepares the input file, checks it, trains the baseline models, runs the removal experiment, and summarizes the outputs.
 
 ```powershell
 python -m venv .venv
@@ -30,48 +27,69 @@ python scripts\progressive_feature_removal.py
 python scripts\analysis.py
 ```
 
-The generator creates `synthetic_fragility_dataset.csv` in the project root (200,000 rows: 50,000 per condition). The dataset and generated CSV results are intentionally not tracked in this repository; rerun the generator and analysis scripts to create them locally.
-
-## Experiment design
-
-| Component | Description |
-|---|---|
-| Synthetic data | Four conditions, 50,000 samples each, generated with a fixed random seed |
-| Model inputs | `x01` through `x12` |
-| Excluded metadata | `sample_id`, `condition`, and `fragile_regime` are not model features |
-| Baseline models | Random Forest and XGBoost |
-| Feature removal | Replace removed features with training-set medians and follow predictions across removal stages |
-| Analysis | Summarize confidence, prediction changes, and feature-removal fragility |
-
-## Repository layout
-
-| Path | Purpose |
-|---|---|
-| `scripts/generate_dataset.py` | Generate the synthetic data locally |
-| `scripts/verify_dataset.py` | Check the generated dataset and feature relationships |
-| `scripts/baseline_models.py` | Train and evaluate baseline classifiers |
-| `scripts/progressive_feature_removal.py` | Run the feature-removal experiment |
-| `scripts/analysis.py` | Summarize experiment results and create plots |
-| `scripts/` | Additional diagnostic, statistical, and figure-generation scripts |
-| `results/figures/` | Included example figures |
-| `requirements.txt` | Python dependencies |
-
-## Generated files
-
-The scripts write datasets and analysis tables as CSV files, along with model artifacts and plots. CSV files are ignored by Git, so generated data and results remain local rather than being uploaded. Some downstream analysis scripts expect results from earlier steps; run the main workflow above first.
-
-## Figures
+The input-preparation step writes `experiment_data.csv` in the project root. Generated CSV files are excluded from Git; run the workflow locally to create the inputs and result tables.
 
 <details>
-<summary>View included example figures</summary>
+<summary><strong>What happens at each step?</strong></summary>
+
+1. **Prepare inputs** — create 200,000 observations across four conditions.
+2. **Verify** — check expected rows, conditions, and feature relationships.
+3. **Train baselines** — fit Random Forest and XGBoost models.
+4. **Remove features progressively** — replace removed feature values with training-set medians and track predictions.
+5. **Summarize** — calculate condition-level metrics and create plots.
+
+</details>
+
+## How the experiment works
+
+| Design choice | Details |
+|---|---|
+| Conditions | Four (`C1`-`C4`), with 50,000 observations per condition |
+| Model inputs | `x01` through `x12` |
+| Metadata excluded from training | `sample_id`, `condition`, and `fragile_regime` |
+| Models | Random Forest and XGBoost |
+| Removal baseline | Training-set median for each removed feature |
+| Measurements | Prediction trajectories, confidence changes, and fragility summaries |
+
+Results describe this experiment setup and should not be treated as production-model guarantees.
+
+## Project map
+
+| Location | Role |
+|---|---|
+| `scripts/generate_dataset.py` | Prepare the experiment input file |
+| `scripts/verify_dataset.py` | Validate input structure and feature relationships |
+| `scripts/baseline_models.py` | Train and evaluate baseline models |
+| `scripts/progressive_feature_removal.py` | Run the main feature-removal experiment |
+| `scripts/analysis.py` | Summarize results and make plots |
+| `scripts/` | Additional diagnostic and statistical analyses |
+| `results/figures/` | Included figures |
+| `requirements.txt` | Python dependencies |
+
+## Results and figures
+
+Analysis tables are written as CSV files and ignored by Git. Some supplementary scripts depend on outputs from earlier workflow steps, so run the main workflow first.
+
+<details>
+<summary><strong>Open the included figures</strong></summary>
+
+### Confidence and fragility
 
 ![Confidence versus feature-removal fragility](results/figures/Figure_1_Confidence_vs_FA.png)
 
+### Fragility by confidence group
+
 ![Fragility by confidence group](results/figures/Figure_2_FA_by_Confidence_Group.png)
+
+### Fragility by confidence decile
 
 ![Fragility by confidence decile](results/figures/Figure_3_FA_by_Confidence_Decile.png)
 
+### High-confidence trajectory
+
 ![High-confidence feature-removal trajectory](results/figures/Figure_4_High_Confidence_Trajectory.png)
+
+### C4 regime trajectory
 
 ![C4 regime trajectory](results/figures/Figure_5_C4_Regime_Trajectory.png)
 

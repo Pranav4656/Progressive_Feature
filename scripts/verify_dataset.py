@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 from sklearn.feature_selection import mutual_info_classif
 
-DATA_FILE = "synthetic_fragility_dataset.csv"
+DATA_FILE = "experiment_data.csv"
 
 FEATURES = [f"x{i:02d}" for i in range(1, 13)]
 

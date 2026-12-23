@@ -11,7 +11,7 @@ from xgboost import XGBClassifier
 # CONFIGURATION
 # ============================================================
 
-DATA_FILE = "synthetic_fragility_dataset.csv"
+DATA_FILE = "experiment_data.csv"
 RESULTS_DIR = "results"
 
 RANDOM_STATE = 42
