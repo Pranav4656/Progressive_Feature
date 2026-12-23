@@ -1,0 +1,6 @@
+model,fragile_regime,mean_confidence_drop,mean_confidence_drop,prediction_change_rate,prediction_change_rate
+,,background,shortcut,background,shortcut
+Random Forest,0,0.045239999999999995,0.04247,0.295,0.305
+Random Forest,1,0.054569999999999994,0.05183,0.272,0.268
+XGBoost,0,0.04029505676031113,0.043050425469875336,0.236,0.285
+XGBoost,1,0.046016207218170166,0.052617615520954134,0.228,0.271
