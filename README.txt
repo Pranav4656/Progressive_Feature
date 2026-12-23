@@ -7,16 +7,18 @@ PROGRESSIVE FEATURE REMOVAL STRESS TESTING
    .\.venv\Scripts\Activate.ps1
    pip install -r requirements.txt
 
-3. Run baseline:
+3. Generate the synthetic dataset:
+   python scripts\generate_dataset.py
+
+4. Run baseline:
    python scripts\baseline_models.py
 
-4. Run progressive feature-removal experiment:
+5. Run progressive feature-removal experiment:
    python scripts\progressive_feature_removal.py
 
-5. Run analysis:
+6. Run analysis:
    python scripts\analysis.py
 
-Dataset:
-synthetic_fragility_dataset.csv
+The generated dataset is saved as synthetic_fragility_dataset.csv in this folder.
 
 The model inputs are x01-x12 only. sample_id and condition are excluded.
